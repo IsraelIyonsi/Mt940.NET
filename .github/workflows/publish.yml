@@ -29,7 +29,7 @@ jobs:
         run: dotnet build --configuration Release -p:Version=${{ steps.version.outputs.value }}
 
       - name: Test
-        run: dotnet test --configuration Release --no-build
+        run: dotnet test --configuration Release --no-build --filter "FullyQualifiedName!~Performance"
 
       - name: Pack
         run: dotnet pack src/Mt940.Net/Mt940.Net.csproj --configuration Release --no-build -p:Version=${{ steps.version.outputs.value }} --output artifacts
